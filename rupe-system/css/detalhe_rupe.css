@@ -1,0 +1,128 @@
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:#0D47D9; --blue-hover:#0A3AB0; --blue-light:#DCE7FF;
+      --blue-deep:#071E7A; --bg:#F8FAFC; --surface:#FFFFFF;
+      --text:#0F172A; --muted:#64748B; --muted2:#94A3B8;
+      --border:#E2E8F0; --success:#00C48C; --warning:#FFB020;
+      --error:#FF5A5F; --shadow-sm:0 4px 12px rgba(15,23,42,0.05);
+      --shadow-md:0 12px 24px rgba(15,23,42,0.08);
+    }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100dvh; }
+
+    /* Topbar simples */
+    .topbar { background:var(--surface); border-bottom:1px solid var(--border); padding:0 24px; height:60px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+    .topbar-brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo-icon { width:32px; height:32px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+    .logo-icon svg { width:16px; height:16px; stroke:white; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .logo-text { font-size:15px; font-weight:700; color:var(--text); }
+    .btn-ghost { display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:500; color:var(--muted); text-decoration:none; border:1px solid var(--border); transition:border-color 150ms,color 150ms; }
+    .btn-ghost:hover { border-color:var(--blue); color:var(--blue); }
+    .btn-ghost svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+    /* Layout */
+    .main { max-width: 680px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* Breadcrumb */
+    .breadcrumb { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); margin-bottom:24px; }
+    .breadcrumb a { color:var(--muted); text-decoration:none; }
+    .breadcrumb a:hover { color:var(--blue); }
+    .breadcrumb svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2; }
+
+    /* Alerta nova RUPE */
+    .alert-success { background:#ECFDF5; border:1px solid #A7F3D0; border-left:4px solid var(--success); border-radius:12px; padding:16px 20px; margin-bottom:24px; display:flex; align-items:flex-start; gap:12px; animation:fadeUp 400ms ease both; }
+    .alert-success svg { width:20px; height:20px; stroke:var(--success); fill:none; stroke-width:2; flex-shrink:0; margin-top:1px; }
+    .alert-success div p:first-child { font-size:14px; font-weight:600; color:#065F46; }
+    .alert-success div p:last-child  { font-size:13px; color:#047857; margin-top:2px; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Card principal */
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:24px; overflow:hidden; box-shadow:var(--shadow-md); }
+
+    /* Header do card */
+    .card-top {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+      padding: 32px;
+      position: relative; overflow: hidden;
+    }
+    .card-top::before { content:''; position:absolute; width:240px; height:240px; border-radius:50%; border:1px solid rgba(255,255,255,0.08); top:-80px; right:-60px; }
+    .card-top-row { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; position:relative; z-index:1; }
+    .card-top-label { font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:6px; }
+    .card-top-ref { font-size:22px; font-weight:700; color:#fff; letter-spacing:1px; font-family:monospace; }
+    .card-top-desc { font-size:14px; color:rgba(255,255,255,0.65); margin-top:6px; }
+
+    .estado-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 14px; border-radius:20px;
+      font-size:13px; font-weight:600;
+      background:rgba(255,255,255,0.15);
+      border:1px solid rgba(255,255,255,0.25);
+      color:#fff; white-space:nowrap; flex-shrink:0;
+    }
+    .estado-badge::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
+
+    /* Valores em destaque */
+    .valor-destaque { margin-top:24px; position:relative; z-index:1; }
+    .valor-amount { font-size:40px; font-weight:700; color:#fff; letter-spacing:-1px; line-height:1; }
+    .valor-sub { font-size:13px; color:rgba(255,255,255,0.6); margin-top:4px; }
+
+    /* Body do card */
+    .card-body { padding: 32px; }
+
+    /* Secção de dados de pagamento */
+    .pay-section { margin-bottom: 28px; }
+    .pay-section-title {
+      font-size:11px; font-weight:600; letter-spacing:0.8px;
+      text-transform:uppercase; color:var(--muted2);
+      margin-bottom:16px; padding-bottom:8px;
+      border-bottom:1px solid var(--border);
+    }
+    .pay-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .pay-field {}
+    .pay-label { font-size:12px; color:var(--muted); margin-bottom:4px; }
+    .pay-value { font-size:15px; font-weight:600; color:var(--text); }
+    .pay-value.mono { font-family:monospace; font-size:16px; letter-spacing:1px; color:var(--blue); }
+    .pay-value.big  { font-size:20px; }
+
+    /* Countdown validade */
+    .validade-box {
+      background:var(--bg); border:1px solid var(--border);
+      border-radius:12px; padding:16px 20px;
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:24px; gap:12px;
+    }
+    .validade-box.urgente { background:#FFFBEB; border-color:#FEF3C7; }
+    .validade-box.expirado { background:#FFF1F2; border-color:#FECDD3; }
+    .validade-left { display:flex; align-items:center; gap:12px; }
+    .validade-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .validade-icon svg { width:18px; height:18px; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+    .validade-label { font-size:13px; color:var(--muted); }
+    .validade-data  { font-size:14px; font-weight:600; color:var(--text); margin-top:2px; }
+    .validade-dias  { font-size:13px; font-weight:600; padding:4px 12px; border-radius:20px; }
+
+    /* Instruções */
+    .steps-pay { display:flex; flex-direction:column; gap:12px; }
+    .step-pay { display:flex; align-items:flex-start; gap:14px; }
+    .step-num { width:28px; height:28px; border-radius:50%; background:var(--blue-light); color:var(--blue); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .step-text { font-size:14px; color:var(--muted); padding-top:4px; line-height:1.5; }
+    .step-text strong { color:var(--text); }
+
+    /* Acções */
+    .card-footer { padding:0 32px 32px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn-primary { display:flex; align-items:center; gap:8px; height:48px; padding:0 24px; background:var(--blue); border:none; border-radius:12px; font-size:14px; font-weight:600; font-family:inherit; color:#fff; cursor:pointer; text-decoration:none; box-shadow:0 4px 12px rgba(13,71,217,0.25); transition:background 200ms,transform 150ms; }
+    .btn-primary:hover { background:var(--blue-hover); transform:translateY(-1px); }
+    .btn-primary svg { width:17px; height:17px; stroke:white; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .btn-secondary { display:flex; align-items:center; gap:8px; height:48px; padding:0 20px; background:transparent; border:1.5px solid var(--border); border-radius:12px; font-size:14px; font-weight:600; font-family:inherit; color:var(--muted); cursor:pointer; text-decoration:none; transition:border-color 150ms,color 150ms; }
+    .btn-secondary:hover { border-color:var(--blue); color:var(--blue); }
+    .btn-secondary svg { width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+    @media (max-width:600px) {
+      .main { padding:24px 16px 60px; }
+      .card-top, .card-body { padding:24px 20px; }
+      .card-footer { padding:0 20px 24px; flex-direction:column; }
+      .btn-primary, .btn-secondary { width:100%; justify-content:center; }
+      .pay-grid { grid-template-columns:1fr; }
+      .card-top-row { flex-direction:column; }
+      .valor-amount { font-size:32px; }
+    }
+  

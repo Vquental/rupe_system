@@ -1,0 +1,303 @@
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #0D47D9;
+      --blue-hover: #0A3AB0;
+      --blue-light: #DCE7FF;
+      --blue-deep:  #071E7A;
+      --accent:     #20D4FF;
+      --bg:         #F8FAFC;
+      --surface:    #FFFFFF;
+      --text:       #0F172A;
+      --muted:      #64748B;
+      --border:     #E2E8F0;
+      --error:      #FF5A5F;
+      --success:    #00C48C;
+      --radius-lg:  16px;
+      --radius-md:  12px;
+      --radius-sm:  8px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .topbar-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 17px; font-weight: 700; color: var(--blue);
+      text-decoration: none;
+    }
+    .topbar-brand-icon {
+      width: 34px; height: 34px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .topbar-brand-icon svg { width: 18px; height: 18px; stroke: white; fill: none; }
+    .topbar-right { display: flex; align-items: center; gap: 16px; }
+    .topbar-user { font-size: 13px; color: var(--muted); }
+    .topbar-user strong { color: var(--text); }
+    .btn-ghost {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      text-decoration: none; border: 1px solid var(--border);
+      background: transparent; cursor: pointer; font-family: inherit;
+      transition: border-color 150ms, color 150ms;
+    }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-ghost svg { width: 16px; height: 16px; }
+
+    /* ── Layout principal ── */
+    .main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ── Cabeçalho da página ── */
+    .page-header { margin-bottom: 32px; }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--blue); }
+    .breadcrumb svg { width: 14px; height: 14px; }
+    .page-title { font-size: 26px; font-weight: 700; letter-spacing: -0.4px; }
+    .page-subtitle { font-size: 15px; color: var(--muted); margin-top: 4px; }
+
+    /* ── Indicador de passos ── */
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 32px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      padding: 20px 28px;
+    }
+    .step {
+      display: flex; align-items: center; gap: 12px;
+      flex: 1;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700;
+      flex-shrink: 0;
+      transition: all 200ms;
+    }
+    .step.done .step-num {
+      background: var(--success); color: #fff;
+    }
+    .step.active .step-num {
+      background: var(--blue); color: #fff;
+      box-shadow: 0 4px 12px rgba(13,71,217,0.30);
+    }
+    .step.pending .step-num {
+      background: var(--bg); color: var(--muted);
+      border: 2px solid var(--border);
+    }
+    .step-info {}
+    .step-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .step.done   .step-label { color: var(--success); }
+    .step.active .step-label { color: var(--blue); }
+    .step.pending .step-label { color: var(--muted); }
+    .step-desc { font-size: 13px; color: var(--muted); margin-top: 1px; }
+
+    .step-connector {
+      flex: 0 0 40px;
+      height: 2px;
+      border-radius: 1px;
+      margin: 0 4px;
+      transition: background 300ms;
+    }
+    .step-connector.done { background: var(--success); }
+    .step-connector.pending { background: var(--border); }
+
+    /* ── Card do formulário ── */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+      animation: fadeUp 350ms ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(16px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    .card-header {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+      padding: 24px 32px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .card-header-icon {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+    .card-header-icon svg { width: 22px; height: 22px; stroke: white; fill: none; }
+    .card-header h2 { font-size: 18px; font-weight: 700; color: #fff; }
+    .card-header p  { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+    .card-body { padding: 32px; }
+
+    /* ── Alerta de erro ── */
+    .alert-error {
+      background: #FFF1F2;
+      border: 1px solid #FECDD3;
+      border-left: 4px solid var(--error);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .alert-error svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; stroke: var(--error); fill: none; }
+    .alert-error span { font-size: 14px; color: #9F1239; font-weight: 500; }
+
+    /* ── Campos ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 13px; font-weight: 600; color: var(--text);
+    }
+    .field label span { color: var(--error); margin-left: 2px; }
+    .input-wrap { position: relative; }
+    .input-wrap .icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      width: 18px; height: 18px; color: var(--muted); pointer-events: none;
+      stroke: currentColor; fill: none;
+    }
+    .input-wrap input,
+    .input-wrap select {
+      width: 100%; height: 52px;
+      padding: 0 14px 0 44px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 14px; font-family: inherit;
+      color: var(--text); background: #fff;
+      transition: border-color 200ms, box-shadow 200ms;
+      outline: none;
+      appearance: none;
+    }
+    .input-wrap input:focus,
+    .input-wrap select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(13,71,217,0.10);
+    }
+    .input-wrap input::placeholder { color: #94A3B8; }
+    .input-wrap select { cursor: pointer; }
+    /* Seta do select */
+    .input-wrap.has-select::after {
+      content: '';
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--muted);
+      pointer-events: none;
+    }
+    .field-hint { font-size: 12px; color: var(--muted); }
+
+    /* Info box da senha */
+    .info-box {
+      background: var(--blue-light);
+      border: 1px solid rgba(13,71,217,0.20);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-top: 4px;
+    }
+    .info-box svg { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--blue); fill: none; margin-top: 1px; }
+    .info-box p { font-size: 13px; color: #1E3A8A; line-height: 1.5; }
+    .info-box strong { font-weight: 600; }
+
+    /* Separador de secção */
+    .section-title {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.8px;
+      text-transform: uppercase; color: var(--muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      grid-column: 1 / -1;
+    }
+
+    /* ── Rodapé do form ── */
+    .card-footer {
+      padding: 20px 32px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .btn-secondary {
+      display: flex; align-items: center; gap: 8px;
+      height: 48px; padding: 0 24px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 14px; font-weight: 600; font-family: inherit;
+      color: var(--muted); background: #fff;
+      cursor: pointer; text-decoration: none;
+      transition: border-color 150ms, color 150ms;
+    }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-secondary svg { width: 18px; height: 18px; }
+    .btn-primary {
+      display: flex; align-items: center; gap: 8px;
+      height: 48px; padding: 0 28px;
+      background: var(--blue);
+      border: none; border-radius: var(--radius-md);
+      font-size: 14px; font-weight: 600; font-family: inherit;
+      color: #fff; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(13,71,217,0.25);
+      transition: background 200ms, transform 150ms;
+    }
+    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-primary svg { width: 18px; height: 18px; }
+
+    /* ── Responsivo ── */
+    @media (max-width: 600px) {
+      .topbar { padding: 0 16px; }
+      .topbar-user { display: none; }
+      .main { padding: 24px 16px 60px; }
+      .card-header, .card-body, .card-footer { padding-left: 20px; padding-right: 20px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .field.full { grid-column: 1; }
+      .steps { padding: 16px 20px; }
+      .step-desc { display: none; }
+      .step-connector { flex: 0 0 24px; }
+    }
+  
